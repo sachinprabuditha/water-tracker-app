@@ -49,3 +49,10 @@ key.properties
 /android/app/debug
 /android/app/profile
 /android/app/release
+
+# Spring Boot generated files
+**/target/
+**/data/
+
+# Android generated files
+/android/build/

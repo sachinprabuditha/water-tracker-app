@@ -4,6 +4,8 @@ kind: Deployment
 
 metadata:
   name: water-tracker-api
+  annotations:
+    gitops-test: "automatic-sync"
 
 spec:
   replicas: 1

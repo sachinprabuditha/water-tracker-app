@@ -1,0 +1,17 @@
+
+apiVersion: v1
+kind: Service
+
+metadata:
+  name: water-tracker-service
+
+spec:
+  type: ClusterIP
+
+  selector:
+    app: water-tracker-api
+
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 8080

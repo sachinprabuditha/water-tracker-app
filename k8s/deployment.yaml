@@ -1,0 +1,56 @@
+
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: water-tracker-api
+
+spec:
+  replicas: 1
+
+  selector:
+    matchLabels:
+      app: water-tracker-api
+
+  template:
+    metadata:
+      labels:
+        app: water-tracker-api
+
+    spec:
+      containers:
+        - name: water-tracker-api
+          image: sachin331/water-tracker-api:latest
+
+          ports:
+            - containerPort: 8080
+
+          env:
+            - name: SPRING_DATASOURCE_URL
+              value: jdbc:h2:file:./data/watertracker
+
+            - name: APP_HYDRATION_DAILY_GOAL_ML
+              value: "2000"
+
+          volumeMounts:
+            - name: water-tracker-storage
+              mountPath: /app/data
+
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 8080
+            initialDelaySeconds: 20
+            periodSeconds: 10
+
+          livenessProbe:
+            httpGet:
+              path: /
+              port: 8080
+            initialDelaySeconds: 40
+            periodSeconds: 20
+
+      volumes:
+        - name: water-tracker-storage
+          persistentVolumeClaim:
+            claimName: water-tracker-pvc
